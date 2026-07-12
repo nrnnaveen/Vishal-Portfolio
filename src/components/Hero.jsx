@@ -63,19 +63,26 @@ export default function Hero() {
           </a>
         </motion.div>
 
-        {/* Process schematic visual + profile badge */}
+        {/* Profile photo (primary) + process schematic (backdrop) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
-          className="relative mx-auto w-full max-w-md"
+          className="relative mx-auto w-full max-w-md py-6"
         >
-          <ProcessSchematic />
+          {/* schematic sits behind, scaled up and faded, as atmosphere */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div className="w-[135%] opacity-30 sm:opacity-40">
+              <ProcessSchematic />
+            </div>
+          </div>
+
+          {/* photo badge, front and center */}
           <motion.div
-            initial={{ opacity: 0, x: -16, y: 16 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut", delay: 0.5 }}
-            className="absolute -bottom-6 -left-4 w-36 sm:w-40"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut", delay: 0.35 }}
+            className="relative z-10 mx-auto w-56 sm:w-64 lg:w-72"
           >
             <ProfileBadge />
           </motion.div>
